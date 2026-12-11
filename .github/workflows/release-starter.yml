@@ -22,36 +22,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      # Public forks and builds without private design access use the
-      # pinned files already included with the starter.
-      - name: Read the design revision
-        id: design
-        env:
-          HAS_DESIGN_ACCESS: ${{ secrets.DESIGN_ASSETS_READ_TOKEN != '' }}
-        run: |
-          if [[ "$HAS_DESIGN_ACCESS" == "true" ]]; then
-            sha=$(cat design-assets.lock)
-            if ! [[ "$sha" =~ ^[0-9a-f]{40}$ ]]; then
-              echo "::error::design-assets.lock must contain one full Git commit SHA"
-              exit 1
-            fi
-            echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Check out the pinned design assets
-        if: steps.design.outputs.sha != ''
-        uses: actions/checkout@v4
-        with:
-          repository: parallx-ai/design
-          ref: ${{ steps.design.outputs.sha }}
-          path: .design-assets
-          token: ${{ secrets.DESIGN_ASSETS_READ_TOKEN }}
-          persist-credentials: false
-      - name: Refresh the starter's design assets
-        if: steps.design.outputs.sha != ''
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends librsvg2-bin
-          python3 .design-assets/src/sync-assets.py article .
       - name: Build the starter zip
         run: npm run starter
       - name: Attach it to the release
