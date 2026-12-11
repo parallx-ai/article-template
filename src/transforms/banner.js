@@ -16,10 +16,10 @@
 const html = `
 <style>
   dt-banner {
-    background: #e8c97a;
+    background: var(--plx-gold-soft);
     display: block;
     text-align: center;
-    color: #111411;
+    color: var(--plx-ink);
     font-family: var(--plx-font-body);
     font-size: 15px;
     font-weight: 500;

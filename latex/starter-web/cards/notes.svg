@@ -17,6 +17,6 @@
     <rect x="108" y="96" width="120" height="3.4" rx="1.7"/>
     <rect x="108" y="105" width="104" height="3.4" rx="1.7"/>
   </g>
-  <path d="M108 119.5h22" stroke="#a37f1f" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M108 119.5h22" stroke="#896600" stroke-width="1.4" stroke-linecap="round"/>
   <path d="M136 119.5h30" stroke="#b9b2a2" stroke-width="1.4" stroke-linecap="round"/>
 </svg>

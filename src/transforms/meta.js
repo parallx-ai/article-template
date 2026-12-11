@@ -29,7 +29,7 @@ export default function(dom, data) {
 
   appendHead(`
     <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
-    <link rel="icon" type="image/webp" href="${logos.markOnLight}">
+    <link rel="icon" type="image/png" href="${logos.markOnLight}">
   `);
 
   if (data.title) {

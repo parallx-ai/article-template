@@ -48,12 +48,12 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--plx-gold);
+  outline: 2px solid var(--plx-focus);
   outline-offset: 4px;
 }
 
 ::selection {
-  background-color: rgba(200, 154, 42, 0.3);
+  background-color: rgba(198, 146, 20, 0.3);
   background-color: color-mix(in srgb, var(--plx-gold) 30%, transparent);
 }
 
@@ -154,8 +154,8 @@ figure > figcaption {
   margin-top: 0.75rem;
 }
 
-/* Captions, subcaptions included, in the running text's face (STIX Two
-   Text), smaller than the text. */
+/* Captions, subcaptions included, in the running text's face (Iowan Old
+   Style), smaller than the text. */
 figcaption,
 .figcaption {
   font-family: var(--plx-font-text);

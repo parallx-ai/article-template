@@ -21,15 +21,17 @@ import string from "rollup-plugin-string";
 import commonjs from "rollup-plugin-commonjs";
 import babel from '@rollup/plugin-babel';
 
-// Brand images (src/assets/parallax/*.webp) are small, so they are bundled
+// Brand images in src/assets/parallax/ are small, so they are bundled
 // into template.v2.js as data URIs and the template stays a single file.
-const DATA_URI_TYPES = { ".webp": "image/webp", ".png": "image/png" };
+const DATA_URI_TYPES = { ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml" };
 
 function dataURI() {
   return {
     name: "parallax-data-uri",
     load(id) {
-      const type = DATA_URI_TYPES[path.extname(id)];
+      const extension = path.extname(id);
+      if (extension === ".svg" && !id.startsWith(path.resolve("src/assets/parallax") + path.sep)) return null;
+      const type = DATA_URI_TYPES[extension];
       if (!type) return null;
       const data = fs.readFileSync(id).toString("base64");
       return `export default "data:${type};base64,${data}";`;
@@ -44,6 +46,8 @@ function copyFonts({ from = "src/assets/fonts", to = "dist/fonts" } = {}) {
   return {
     name: "parallax-copy-fonts",
     writeBundle() {
+      // Each build ships exactly the active families and their licence notices.
+      fs.rmSync(to, { recursive: true, force: true });
       fs.mkdirSync(to, { recursive: true });
       for (const family of fs.readdirSync(from)) {
         for (const file of fs.readdirSync(path.join(from, family))) {
@@ -98,7 +102,8 @@ const defaultConfig = {
     }),
     commonjs(),
     string({
-      include: ["**/*.txt", "**/*.svg", "**/*.html", "**/*.css", "**/*.base64"]
+      include: ["**/*.txt", "**/*.svg", "**/*.html", "**/*.css", "**/*.base64"],
+      exclude: "**/src/assets/parallax/*.svg"
     })
   ]
 };

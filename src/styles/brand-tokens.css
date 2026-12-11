@@ -1,0 +1,53 @@
+/* Shared Parallax colour and typography roles. Pages default to light. */
+:root,
+.dark,
+[data-plx-theme="light"],
+[data-plx-theme="dark"] {
+  color-scheme: light;
+
+  /* Website surfaces, inks, rules and accents. */
+  --plx-cream: #f4f1ea;
+  --plx-paper: #eef1ed;
+  --plx-paper-2: #e5e9e4;
+  --plx-ink: #111411;
+  --plx-ink-1: #303631;
+  --plx-ink-2: #606a63;
+  --plx-ink-3: #88918b;
+  --plx-rule: #cfd6d0;
+  --plx-rule-soft: #e1e6e1;
+  /* Brand colours and their uses. */
+  --plx-gold: #c69214;
+  --plx-gold-ink: #896600;
+  --plx-link-text: var(--plx-gold-ink);
+  --plx-focus: var(--plx-link-text);
+  --plx-gold-deep: var(--plx-link-text);
+  --plx-gold-soft: color-mix(in srgb, var(--plx-gold) 50%, white);
+  --plx-gold-button: var(--plx-gold);
+  --plx-button-text: #111411;
+  --plx-muted-text: var(--plx-ink-2);
+
+  /* Fixed fills in the production artwork. */
+  --plx-logo-gold: var(--plx-gold);
+  --plx-logo-dark-ink: #111111;
+  --plx-logo-light-ink: #faf8f4;
+
+  --plx-font-display: "Iowan Old Style", "Iowan Old Style BT", Georgia, serif;
+  --plx-font-text: var(--plx-font-display);
+  --plx-font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --plx-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.dark:not([data-plx-theme="light"]),
+[data-plx-theme="dark"] {
+  color-scheme: dark;
+  --plx-cream: #111411;
+  --plx-paper: #171c19;
+  --plx-paper-2: #202722;
+  --plx-ink: #eff1e9;
+  --plx-ink-1: #cbd0c9;
+  --plx-ink-2: #a9b0aa;
+  --plx-ink-3: #757e77;
+  --plx-rule: #343c36;
+  --plx-rule-soft: #272e29;
+  --plx-link-text: var(--plx-gold);
+}

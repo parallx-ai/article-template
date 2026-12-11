@@ -103,7 +103,7 @@
   box-sizing: border-box;
   max-width: min(20rem, calc(100vw - 16px));
   padding: 0.5rem 0.7rem;
-  border: 1px solid color-mix(in srgb, var(--plx-gold-deep, #a37f1f) 30%, var(--plx-rule, #cfd6d0));
+  border: 1px solid color-mix(in srgb, var(--plx-gold-deep, #896600) 30%, var(--plx-rule, #cfd6d0));
   border-radius: 8px;
   background: color-mix(in srgb, var(--plx-page, #fff) 96%, transparent);
   box-shadow: 0 0.4rem 1.4rem rgb(0 0 0 / 10%);
@@ -244,13 +244,13 @@
 .plx-slider input[type="range"]::-webkit-slider-runnable-track {
   height: 3px;
   border-radius: 2px;
-  background: linear-gradient(to right, var(--plx-gold, #c89a2a) var(--plx-fill), var(--plx-rule, #cfd6d0) var(--plx-fill));
+  background: linear-gradient(to right, var(--plx-gold, #c69214) var(--plx-fill), var(--plx-rule, #cfd6d0) var(--plx-fill));
 }
 
 .plx-slider input[type="range"]::-moz-range-track {
   height: 3px;
   border-radius: 2px;
-  background: linear-gradient(to right, var(--plx-gold, #c89a2a) var(--plx-fill), var(--plx-rule, #cfd6d0) var(--plx-fill));
+  background: linear-gradient(to right, var(--plx-gold, #c69214) var(--plx-fill), var(--plx-rule, #cfd6d0) var(--plx-fill));
 }
 
 .plx-slider input[type="range"]::-webkit-slider-thumb {
@@ -259,7 +259,7 @@
   margin-top: -5px;
   border: 0;
   border-radius: 50%;
-  background: var(--plx-gold, #c89a2a);
+  background: var(--plx-gold, #c69214);
   box-shadow: 0 0 0 4px transparent;
   transition: box-shadow 120ms ease;
   -webkit-appearance: none;
@@ -271,7 +271,7 @@
   height: 13px;
   border: 0;
   border-radius: 50%;
-  background: var(--plx-gold, #c89a2a);
+  background: var(--plx-gold, #c69214);
 }
 
 .plx-slider input[type="range"]:hover::-webkit-slider-thumb,
@@ -280,7 +280,7 @@
 }
 
 .plx-slider input[type="range"]:focus-visible {
-  outline: 2px solid var(--plx-gold, #c89a2a);
+  outline: 2px solid var(--plx-focus, #896600);
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -303,17 +303,17 @@
 }
 
 .plx-toggle button:hover {
-  border-color: var(--plx-gold-deep, #a37f1f);
+  border-color: var(--plx-gold-deep, #896600);
 }
 
 .plx-toggle button[aria-pressed="true"] {
-  border-color: var(--plx-gold-deep, #a37f1f);
-  background: color-mix(in srgb, var(--plx-gold, #c89a2a) 14%, transparent);
+  border-color: var(--plx-gold-deep, #896600);
+  background: color-mix(in srgb, var(--plx-gold, #c69214) 14%, transparent);
   color: var(--plx-ink, #111411);
 }
 
 .plx-toggle button:focus-visible {
-  outline: 2px solid var(--plx-gold, #c89a2a);
+  outline: 2px solid var(--plx-focus, #896600);
   outline-offset: 2px;
 }
 
@@ -393,7 +393,7 @@ d-article .plx-topk__row {
   display: inline-block;
   min-width: 1.4em;
   padding: 0 0.12em;
-  border-bottom: 1.5px dotted var(--plx-gold, #c89a2a);
+  border-bottom: 1.5px dotted var(--plx-gold, #c69214);
   border-radius: 2px 2px 0 0;
   color: var(--plx-gold-ink, #896600);
   font-weight: 600;
@@ -409,11 +409,11 @@ d-article .plx-topk__row {
 
 .plx-drag-number:hover,
 .plx-drag-number.is-dragging {
-  background: color-mix(in srgb, var(--plx-gold, #c89a2a) 14%, transparent);
+  background: color-mix(in srgb, var(--plx-gold, #c69214) 14%, transparent);
 }
 
 .plx-drag-number:focus-visible {
-  outline: 2px solid var(--plx-gold, #c89a2a);
+  outline: 2px solid var(--plx-focus, #896600);
   outline-offset: 2px;
 }
 

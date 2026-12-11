@@ -105,11 +105,11 @@ distill-header .join {
   padding: 8px 16px;
   font-weight: 600;
   line-height: 1;
-  color: #fff;
+  color: var(--plx-button-text);
 }
 distill-header .join:hover,
 distill-header .join:active {
-  color: #fff;
+  color: var(--plx-button-text);
 }
 @media (max-width: 600px) {
   distill-header .content {

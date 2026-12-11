@@ -73,7 +73,7 @@ export const footerTemplate = `
   inset: auto 0 20px;
   width: 100%;
   height: 140px;
-  color: #cfac67;
+  color: var(--plx-gold);
   opacity: 0.36;
   pointer-events: none;
 }
@@ -126,7 +126,7 @@ a {
 }
 
 .navigation a:hover {
-  color: #efcc82;
+  color: var(--plx-gold);
 }
 
 .bottom {
@@ -135,7 +135,7 @@ a {
   justify-content: space-between;
   gap: 18px;
   padding: 16px 0 20px;
-  border-top: 1px solid #ccae7040;
+  border-top: 1px solid color-mix(in srgb, var(--plx-gold) 25%, transparent);
 }
 
 .legal {
@@ -154,7 +154,7 @@ a {
 }
 
 .legal a:hover {
-  color: #efcc82;
+  color: var(--plx-gold);
 }
 
 .socials {
@@ -179,12 +179,12 @@ a {
 }
 
 .socials a:hover {
-  color: #efcc82;
-  background: #ccae701c;
+  color: var(--plx-gold);
+  background: color-mix(in srgb, var(--plx-gold) 11%, transparent);
 }
 
 a:focus-visible {
-  outline: 2px solid #d7aa3d;
+  outline: 2px solid var(--plx-gold);
   outline-offset: 4px;
 }
 

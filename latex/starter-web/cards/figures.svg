@@ -12,6 +12,6 @@
     <rect x="194" y="163" width="12" height="3.6" rx="1.8"/>
   </g>
   <path d="M76 133c40-1 80 2 160-1" stroke="#88918b" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
-  <path d="M76 130c26-6 44-58 74-70s58 18 86 40" stroke="#c89a2a" stroke-width="2.8" stroke-linecap="round"/>
-  <circle cx="150" cy="60" r="4.2" fill="#c89a2a" stroke="#fffdf8" stroke-width="1.5"/>
+  <path d="M76 130c26-6 44-58 74-70s58 18 86 40" stroke="#c69214" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="150" cy="60" r="4.2" fill="#c69214" stroke="#fffdf8" stroke-width="1.5"/>
 </svg>

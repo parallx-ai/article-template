@@ -18,9 +18,9 @@
 // The Parallax name, wordmark and mark (src/assets/parallax/) belong to
 // Parallax and are not covered by the Apache License of this repository.
 
-import wordmarkOnLight from '../assets/parallax/wordmark-light.webp';
-import wordmarkOnDark from '../assets/parallax/wordmark-dark.webp';
-import markOnLight from '../assets/parallax/mark-light-bg.webp';
+import wordmarkOnLight from '../assets/parallax/wordmark-light.svg';
+import wordmarkOnDark from '../assets/parallax/wordmark-dark.svg';
+import markOnLight from '../assets/parallax/mark-light-bg.png';
 import footerInk from '../assets/parallax/footer-ink.webp';
 
 export const logos = { wordmarkOnLight, wordmarkOnDark, markOnLight };

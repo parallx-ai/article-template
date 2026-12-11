@@ -46,7 +46,7 @@ d-title h1 {
   text-wrap: balance;
 }
 
-/* The standfirst, in the running text's face (STIX Two Text). */
+/* The standfirst, in the running text's face (Iowan Old Style). */
 d-title p {
   grid-column: text;
   margin: 0;

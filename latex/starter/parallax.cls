@@ -8,8 +8,8 @@
 %
 % Changes from the original: the running text set as in the NeurIPS style
 % (Times at 10/11pt on a 5.5 by 9 inch text block, paragraphs separated by
-% space), with Inter and TeX Gyre Pagella for the brand and Cabin kept for
-% the abstract and links; Parallax colours and logos; A4 paper; authors and
+% space), with Iowan Old Style display type and Inter for the title-panel
+% byline, abstract and links; Parallax colours and logos; A4 paper; authors and
 % affiliations declared one at a time, so that the website converter can
 % read them; a standfirst; links with icons instead of metadata rows; margin
 % notes set as footnotes; one callout box instead of three; commands for the
@@ -22,7 +22,8 @@
 % The Parallax name, wordmark and mark in parallax-assets/ belong to Parallax
 % and are not covered by the licence above.
 %
-% Compiles with pdfLaTeX, as arXiv requires. See main.tex for how to use it.
+% Use XeLaTeX or LuaLaTeX for locally installed Iowan Old Style. The
+% portable pdfLaTeX build uses the paper serif for headings.
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{parallax}[2026/11/23 v1.0 Parallax papers]
@@ -39,8 +40,11 @@
 \ProcessOptions\relax
 \LoadClass{article}
 
-\RequirePackage[utf8]{inputenc}
-\RequirePackage[T1]{fontenc}
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[T1]{fontenc}
+\fi
 \RequirePackage{textcomp}
 % The NeurIPS text block, 5.5 by 9 inches, centred on the page.
 \RequirePackage[\plx@paper, textwidth=5.5in, textheight=9in, centering,
@@ -50,21 +54,29 @@
 \graphicspath{{./}{figures/}}
 
 % ---------------------------------------------------------------- fonts --
-% Running text as in the NeurIPS style: Times at 10pt on 11pt, beside
-% Computer Modern maths; captions are set in it too. Inter, the website's text
-% face, sets the authors and affiliations of the title panel; Cabin, as in the
-% Goodfire template, its abstract and links; TeX Gyre Pagella (a Palatino,
-% close to the website's display serif) the title, the standfirst and the
-% headings; Inconsolata the code. Cabin is chosen by name, without its
-% package, which would make it the sans serif in place of Inter.
-% Proportional figures: the default tabular ones give hyphens a figure's width.
-\RequirePackage[proportional]{inter}
-\renewcommand{\rmdefault}{ptm}
-\renewcommand{\familydefault}{\rmdefault}
-\RequirePackage[scaled=0.95, varqu, var0]{inconsolata}
+% The paper keeps Times-compatible running text and Computer Modern maths.
+% Inter serves the byline, abstract and resource links on all engines.
+\ifPDFTeX
+  \RequirePackage[proportional]{inter}
+  \renewcommand{\rmdefault}{ptm}
+  \renewcommand{\familydefault}{\rmdefault}
+  \RequirePackage[scaled=0.95, varqu, var0]{inconsolata}
+  \newcommand{\plxdisplay}{\rmfamily}
+\else
+  \RequirePackage[no-math]{fontspec}
+  \setmainfont{texgyretermes}[
+    Extension=.otf, UprightFont=*-regular, ItalicFont=*-italic,
+    BoldFont=*-bold, BoldItalicFont=*-bolditalic]
+  \RequirePackage[proportional]{inter}
+  \setmonofont{Inconsolatazi4-Regular.otf}[BoldFont=Inconsolatazi4-Bold.otf, Scale=0.95]
+  \IfFontExistsTF{Iowan Old Style}
+    {\newfontfamily\plxdisplay{Iowan Old Style}}
+    {\IfFontExistsTF{Iowan Old Style BT}
+       {\newfontfamily\plxdisplay{Iowan Old Style BT}}
+       {\newcommand{\plxdisplay}{\rmfamily}
+        \ClassWarningNoLine{parallax}{Iowan Old Style unavailable; headings use the paper serif}}}
+\fi
 \RequirePackage{anyfontsize}
-\newcommand{\plxdisplay}{\fontfamily{qpl}\selectfont}
-\newcommand{\plxcabin}{\fontfamily{Cabin-TLF}\selectfont}
 
 \renewcommand{\normalsize}{%
   \@setfontsize\normalsize\@xpt\@xipt
@@ -98,17 +110,16 @@
 \definecolor{plxrule}{HTML}{CFD6D0}
 \definecolor{plxcream}{HTML}{F4F1EA}
 \definecolor{plxcard}{HTML}{FBF8F0}
-\definecolor{plxgold}{HTML}{C89A2A}
-\definecolor{plxgolddeep}{HTML}{A37F1F}
-\definecolor{plxgoldink}{HTML}{896600}
-\definecolor{plxgoldsoft}{HTML}{E8C97A}
-\definecolor{plxgoldtint}{HTML}{FBF5E7}
-\definecolor{plxmodelbg}{HTML}{F4EBD6}
-\definecolor{plxdatabg}{HTML}{E9EDE8}
+\input{parallax-assets/brand-colours.tex}
+\colorlet{plxgolddeep}{plxgoldink}
+\colorlet{plxgoldsoft}{plxgold!50!white}
+\colorlet{plxgoldtint}{plxgold!10!white}
+\definecolor{plxmodelbg}{HTML}{E2EBF4}
+\definecolor{plxdatabg}{HTML}{E5E9E4}
 % Tables: the best result and the second best, and the band of a section row
 % (as on the web, mixed here on white paper).
-\definecolor{plxbest}{HTML}{EED69B}
-\definecolor{plxsecondbest}{HTML}{F8EFD7}
+\colorlet{plxbest}{plxgoldsoft!75!white}
+\colorlet{plxsecondbest}{plxgoldsoft!32!white}
 \definecolor{plxtablesection}{HTML}{F0EFEC}
 \AtBeginDocument{\color{plxink}}
 
@@ -132,7 +143,11 @@
 \RequirePackage[most]{tcolorbox}
 \RequirePackage{etoolbox}
 \RequirePackage{xspace}
-\RequirePackage[expansion=true]{microtype}
+\ifXeTeX
+  \RequirePackage[expansion=false]{microtype}
+\else
+  \RequirePackage[expansion=true]{microtype}
+\fi
 \RequirePackage[round]{natbib}
 % Figures and tables of the body are set before the references, so none
 % floats into them or past them into the appendix.
@@ -441,9 +456,6 @@
       overlay={\node[anchor=north west, inner sep=0pt]
         at ([xshift=0.7cm, yshift=-0.65cm]frame.north west)
         {\includegraphics[height=0.55cm]{parallax-assets/wordmark}};}]
-    % Sizes as in the Goodfire template, adjusted for the faces: the title,
-    % authors and affiliations look as large as its Cabin at 18pt bold, 10pt
-    % bold and 7pt, since Pagella sets smaller and Inter larger than Cabin.
     \sffamily\setlength{\parskip}{0pt}%
     {\raggedright\plxdisplay\fontsize{19pt}{23pt}\selectfont
       \color{plxink}\plx@title\par}
@@ -471,10 +483,10 @@
     \fi
     \ifdefempty{\plx@abstract}{}{%
       \vskip 0.25cm
-      {\plxcabin\small\setstretch{1.4}\color{plxink1}\plx@abstract\par}}
+      {\sffamily\small\setstretch{1.4}\color{plxink1}\plx@abstract\par}}
     \ifdefempty{\plx@links}{}{%
       \vskip 0.3cm
-      {\raggedright\plxcabin\small\bfseries\setlength{\parskip}{3pt}\plx@links}}
+      {\raggedright\sffamily\small\bfseries\setlength{\parskip}{3pt}\plx@links}}
   \end{tcolorbox}
   \vskip 0.7cm
   \thispagestyle{plain}%

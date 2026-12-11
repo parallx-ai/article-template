@@ -14,6 +14,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import brandTokens from './brand-tokens.css';
 import tokens from './parallax-tokens.css';
 import base from './styles-base.css';
 import layout from './styles-layout.css';
@@ -26,7 +27,7 @@ import toc from './d-toc.css';
 import sectionCards from './d-section-cards.css';
 import { chartProperties } from '../figures/colors';
 
-export const styles = tokens + chartProperties() + base + layout + title + sectionCards + byline + article + toc + math + print;
+export const styles = brandTokens + tokens + chartProperties() + base + layout + title + sectionCards + byline + article + toc + math + print;
 
 export function makeStyleTag(dom) {
 

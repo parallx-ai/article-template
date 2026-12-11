@@ -25,7 +25,7 @@ d-article {
   overflow-x: clip;
   border-top: 1px solid var(--plx-rule-soft);
   padding-top: 2rem;
-  /* Running text in STIX Two Text, 17.5px on 1.5 (16.5px on phones). */
+  /* Running text in Iowan Old Style, 17.5px on 1.5 (16.5px on phones). */
   color: var(--plx-ink);
   font-family: var(--plx-font-text);
   font-size: 16.5px;
@@ -794,14 +794,13 @@ d-article .plx-abstract > :last-child {
   margin-bottom: 0;
 }
 
-/* One link per line, as in the PDF, in a monospace face and the PDF's
-   lighter gold (--plx-gold-deep), icons included. */
+/* Resource links use Inter and text gold in both editions. */
 d-article p.plx-links {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.35em;
-  font-family: var(--plx-font-mono);
+  font-family: var(--plx-font-body);
   font-size: 13.5px;
   line-height: 1.5;
 }

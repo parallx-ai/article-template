@@ -78,7 +78,7 @@ const T = Template('d-slider', `
     left: -6px;
     width: 13px;
     height: 13px;
-    background-color: rgba(200, 154, 42, 0.18);
+    background-color: color-mix(in srgb, var(--plx-gold) 18%, transparent);
     border-radius: 50%;
     transition-property: transform;
     transition-duration: 0.18s;
