@@ -1,4 +1,17 @@
-/* Shared Parallax colour and typography roles. Pages default to light. */
+/*
+ * Parallax colours and type. Copy this file into a site and use the
+ * variables: --plx-font-display for headings, --plx-font-body for interface
+ * text, --plx-link-text for links, and so on.
+ *
+ * Pages are light by default. Put class="dark" on the page, or
+ * data-plx-theme="dark" on a section, for the dark palette, and
+ * data-plx-theme="light" to switch a section inside it back.
+ *
+ * The first rule also lists the theme selectors so that variables defined
+ * from other variables, such as --plx-focus, are recomputed inside a themed
+ * section. Without them, those aliases keep their light values in dark
+ * sections.
+ */
 :root,
 .dark,
 [data-plx-theme="light"],
@@ -12,7 +25,6 @@
   --plx-ink: #111411;
   --plx-ink-1: #303631;
   --plx-ink-2: #606a63;
-  --plx-ink-3: #88918b;
   --plx-rule: #cfd6d0;
   --plx-rule-soft: #e1e6e1;
   /* Brand colours and their uses. */
@@ -22,14 +34,9 @@
   --plx-focus: var(--plx-link-text);
   --plx-gold-deep: var(--plx-link-text);
   --plx-gold-soft: color-mix(in srgb, var(--plx-gold) 50%, white);
-  --plx-gold-button: var(--plx-gold);
-  --plx-button-text: #111411;
-  --plx-muted-text: var(--plx-ink-2);
-
-  /* Fixed fills in the production artwork. */
-  --plx-logo-gold: var(--plx-gold);
-  --plx-logo-dark-ink: #111111;
-  --plx-logo-light-ink: #faf8f4;
+  /* Buttons: text gold with white labels, in both themes. */
+  --plx-gold-button: var(--plx-gold-ink);
+  --plx-button-text: #ffffff;
 
   --plx-font-display: "Iowan Old Style", "Iowan Old Style BT", Georgia, serif;
   --plx-font-text: var(--plx-font-display);
@@ -46,7 +53,6 @@
   --plx-ink: #eff1e9;
   --plx-ink-1: #cbd0c9;
   --plx-ink-2: #a9b0aa;
-  --plx-ink-3: #757e77;
   --plx-rule: #343c36;
   --plx-rule-soft: #272e29;
   --plx-link-text: var(--plx-gold);
