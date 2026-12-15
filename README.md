@@ -83,7 +83,7 @@ Articles can also be written straight in HTML, the Distill way, with one script,
 It covers:
 - **Drawing**: `plx.figure` draws when the figure comes into view and redraws when its width changes.
 - **Charts**: charts, axes, error bars and colour bars.
-- **Colours**: plxviz's colours and heatmap scales.
+- **Colours**: plxviz's colours and heatmap scales. For up to five groups, call `plx.series(labels, plx.palette.vibrant)` once and reuse the colour function across panels.
 - **Reading**: tooltips and hover readouts.
 - **Controls**: shared state, with sliders, toggles and numbers that readers drag within a sentence.
 - **Data**: readers for JSON, CSV, NumPy and Parquet files.

@@ -231,11 +231,11 @@ export function roles(spec) {
   return mutedAfter(assigned);
 }
 
-/* Colours for several series without roles: plxviz's series order, then muted. */
-export function series(labels) {
+/* Assign colours in series order by default, then mute any extra labels. */
+export function series(labels, colors = P.series) {
   const assigned = new Map();
   [].concat(labels || []).map(String).forEach((label, i) => {
-    if (i < P.series.length) assigned.set(label, P.colors[P.series[i]]);
+    if (i < colors.length) assigned.set(label, color(colors[i]));
   });
   return mutedAfter(assigned);
 }

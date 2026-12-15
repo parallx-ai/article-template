@@ -64,6 +64,13 @@ describe("Figures toolkit", function() {
       expect(["a", "b", "f"].map(bySeries)).to.deep.equal(["#A37F1F", "#557E98", "#BEC5BF"]);
     });
 
+    it("should keep vibrant colours by label across panels and mute extra labels", function() {
+      const bySeries = plx.series(["a", "b", "c", "d", "e", "f"], plx.palette.vibrant);
+      expect(["e", "a", "f"].map(bySeries)).to.deep.equal([
+        plx.color("vibrant-violet"), plx.color("vibrant-coral"), plx.color("gray"),
+      ]);
+    });
+
     it("should build sequential and diverging scales as plxviz does", function() {
       const seq = plx.sequential("gold", [0, 10]);
       expect(seq(10)).to.equal(plx.tone("gold", 1));
